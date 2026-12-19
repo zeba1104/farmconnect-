@@ -1,0 +1,26 @@
+name: farmconnect CI
+
+on: 
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout this code 
+      uses: actions/checkout@v4
+
+    - name: list the directory 
+      runs: ls -la 
+
+    - name: check the files 
+      runs: |
+        test -f README.md || { echo"README.md file is missing";"exit 1"; } 
+        test -f prices.csv || { echo"prices.csv file is missing";"exit 1"; } 
+
+    - name: build message 
+      runs: echo "build successful"
